@@ -22,7 +22,7 @@
         "CHARGE": "alternate",
         "GEOM_TAG": "cleannew",
         "FIELD_TAG": "fieldmapmarco40",
-        "GDML_URL": "file:///cvmfs/fifeuser4.opensciencegrid.org/sw/dune/CVMFS_HASH_FROM_UPLOAD/fieldmap/nd_hall_80layers_MAPPED_marco40.gdml",
+        "GDML_URL": "file:///cvmfs/fifeuser4.opensciencegrid.org/sw/dune/43a8477ac11e775ac8ccb767a156fd4c00b08f7b/fieldmap/nd_hall_80layers_MAPPED_marco40.gdml",
         "GDML_SHA256": "e81b93e4bf11bb8093a47b3cc745555aaee612f4eab1bcaa91c9d1b1809669e8",
         "MAP_SOURCE": "/cvmfs/fifeuser4.opensciencegrid.org/sw/dune/43a8477ac11e775ac8ccb767a156fd4c00b08f7b/fieldmap/Mapper_Marco_40kA.txt",
         "MAP_SHA256": "311570bb23a9c9b90394968f190b1114cd302488c6e27d44da9c01e2ffce66bc"
@@ -39,7 +39,7 @@
         "TMS_PRODUCTION_TAG": "TMSReco_muonmarco40MapFit_v01",
         "MOMENTUM_FROM_RANGE": "false",
         "TUPLE_SCRIPT_URL": "https://raw.githubusercontent.com/SFBayLaser/dune-justin/main/TMS/muon_tuple.py",
-        "FIELD_MAP_SOURCE": "/cvmfs/fifeuser4.opensciencegrid.org/sw/dune/CVMFS_HASH_FROM_UPLOAD/fieldmap/Mapper_Marco_40kA.txt",
+        "FIELD_MAP_SOURCE": "/cvmfs/fifeuser4.opensciencegrid.org/sw/dune/43a8477ac11e775ac8ccb767a156fd4c00b08f7b/fieldmap/Mapper_Marco_40kA.txt",
         "FIELD_MAP_SHA256": "311570bb23a9c9b90394968f190b1114cd302488c6e27d44da9c01e2ffce66bc"
       },
       "output_patterns": [
