@@ -11,7 +11,7 @@
     "dunesw_version": "v10_24_00d00",
     "limit_sites": false,
     "fhicl_files": "https://raw.githubusercontent.com/SFBayLaser/dune-justin/main/bundles/fhicl_vd_bundle.tgz",
-    "tarfile_dir": "/cvmfs/fifeuser2.opensciencegrid.org/sw/dune/da6832fea0b50d4148ee8495f61d87e9aa1acddd"
+    "tarfile_dir": "/cvmfs/fifeuser1.opensciencegrid.org/sw/dune/b1e047352838e58c7fb1e808920974ee7a7dcb1d"
   },
   "stages": [
     {
