@@ -1,0 +1,65 @@
+{
+  "workflow": {
+    "description": "VD full detector (dunevd10kt_geo, dunesw v10_32_00d01) MPVMPR, SpacePointBuilderDUNE module, original SP tool",
+    "monte_carlo": 10
+  },
+  "defaults": {
+    "repo": "SFBayLaser/dune-justin",
+    "ref": "main",
+    "lifetime_days": 4,
+    "max_distance": 60,
+    "dunesw_version": "v10_32_00d01",
+    "limit_sites": false,
+    "fhicl_files": "https://raw.githubusercontent.com/SFBayLaser/dune-justin/main/bundles/fhicl_vd_v10_32_bundle.tgz",
+    "tarfile_dir": "/cvmfs/fifeuser4.opensciencegrid.org/sw/dune/ac516bb8c3e24cf39d9d81c53704928ea25d3196"
+  },
+  "stages": [
+    {
+      "id": 1,
+      "jobscript": "MCJobSubmission/gen.jobscript",
+      "wall_seconds": 14400,
+      "rss_mib": 2000,
+      "env": {
+        "NEVENTS": "10",
+        "RUN_BASE": "940000",
+        "JOB_FHICL_FILE": "mpvmpr_gen_vd.fcl"
+      },
+      "output_pattern_next_stage": "*_gen.root"
+    },
+    {
+      "id": 2,
+      "jobscript": "MCJobSubmission/g4.jobscript",
+      "wall_seconds": 28800,
+      "rss_mib": 5000,
+      "env": {
+        "JOB_FHICL_FILE": "standard_g4_dunevd10kt.fcl"
+      },
+      "output_pattern_next_stage": "*_g4.root"
+    },
+    {
+      "id": 3,
+      "jobscript": "MCJobSubmission/detsim.jobscript",
+      "wall_seconds": 43200,
+      "rss_mib": 6500,
+      "env": {
+        "JOB_FHICL_FILE": "standard_detsim_dunevd10kt.fcl"
+      },
+      "output_pattern_next_stage": "*_detsim.root"
+    },
+    {
+      "id": 4,
+      "jobscript": "MCJobSubmission/reco_rcds.jobscript",
+      "wall_seconds": 28800,
+      "rss_mib": 13000,
+      "env": {
+        "JOB_FHICL_FILE": "standard_supera_dunevd10kt.fcl"
+      },
+      "output_patterns": [
+        "*_reco.root",
+        "*_larcv.root"
+      ],
+      "output_rse_expression": "DUNE_US_FNAL_DISK_STAGE",
+      "lifetime_days": 90
+    }
+  ]
+}
