@@ -213,6 +213,13 @@ def main():
             # extend it one character at a time. No shell quoting here: run_cmd quotes each argument itself.
             cmd += ["--append_condor_requirements=" + req]
 
+        # Exclude sites (optional list of GLIDEIN_Site names), e.g. ["CIEMAT"]
+        excl = st_merged.get("exclude_sites")
+        if excl:
+            require(isinstance(excl, list), f"Stage {stage_id}: exclude_sites must be a list")
+            req = " && ".join(f'(GLIDEIN_Site!="{as_str(x)}")' for x in excl)
+            cmd += ["--append_condor_requirements=" + req]
+
         # Output patterns (repeatable)
         # - final stage typically uses output_patterns (list) or output_pattern (string)
         # - intermediate stage uses output_pattern_next_stage (string)

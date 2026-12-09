@@ -10,6 +10,7 @@
     "max_distance": 60,
     "dunesw_version": "v10_32_00d01",
     "limit_sites": false,
+    "exclude_sites": ["CIEMAT"],
     "fhicl_files": "https://raw.githubusercontent.com/SFBayLaser/dune-justin/main/bundles/fhicl_vd_v10_32_bundle.tgz",
     "tarfile_dir": "/cvmfs/fifeuser4.opensciencegrid.org/sw/dune/ac516bb8c3e24cf39d9d81c53704928ea25d3196"
   },

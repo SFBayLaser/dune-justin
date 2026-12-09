@@ -61,6 +61,16 @@ setup dunesw ${DUNESW_VERSION} -q e26:prof
 ups active
 lar --version
 
+# Site check: the field response file lives on cvmfs dune.osgstorage.org (external data).
+# Some sites (e.g. CIEMAT 2026-12-08) return I/O errors, which kills the job at service creation.
+FR_FILE=/cvmfs/dune.osgstorage.org/pnfs/fnal.gov/usr/dune/persistent/stash/FieldResponse/dune35t_response_v1.0.root
+fr_ok=0
+for try in 1 2 3; do
+  if head -c 4096 "${FR_FILE}" > /dev/null 2>&1; then fr_ok=1; break; fi
+  echo "WARNING: cannot read ${FR_FILE} (try ${try}/3) on $(hostname)"; sleep 20
+done
+if [ "${fr_ok}" != 1 ]; then echo "ERROR: osgstorage field response unreadable at this site"; exit 75; fi
+
 # ----------------------------------------------------------------------
 # Grab the tarball that has our fhicl files we'll need
 # ----------------------------------------------------------------------
